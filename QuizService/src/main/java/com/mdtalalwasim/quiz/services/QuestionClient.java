@@ -7,10 +7,11 @@ import org.springframework.web.bind.annotation.PathVariable;
 
 import java.util.List;
 
-@FeignClient(url = "http://localhost:8082/api", value = "Question-Client")
+//@FeignClient(url = "http://localhost:8082/api", value = "Question-Client")
+@FeignClient(name = "QUESTIONSERVICE")
 public interface QuestionClient {
 
 
-    @GetMapping("/question/quiz/{id}")
+    @GetMapping("/api/question/quiz/{id}")
     List<Question> getQuestionOfQuiz(@PathVariable Long id);
 }
